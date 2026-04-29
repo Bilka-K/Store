@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Статистика магазина</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .stat-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+        h2 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <h1>Аналитика логов</h1>
+
+    <div class="stat-card">
+        <h2>1. Общая выручка: {{ total_revenue }} руб.</h2>
+    </div>
+
+    <div class="stat-card">
+        <h2>2. Топ покупателей:</h2>
+        <ul>
+            {% for buyer in top_buyers %}
+                <li>Пользователь <strong>{{ buyer.user_id }}</strong>: {{ buyer.purchases }} покр.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="stat-card">
+        <h2>3. Товары в конверсии:</h2>
+        <p>{{ conversion_products|join:", " }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>4. Всего уникальных товаров: {{ unique_count }}</h2>
+    </div>
+</body>
+</html>
